@@ -1,0 +1,17 @@
+[Unit]
+Description=alsa-in - loopback capture to jack routing
+Requires=jackd.service
+After=jackd.service
+
+[Service]
+Type=simple
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+ExecStart=alsa_in -d pcm.loopback_cap -c 2 -r 44100 -p 1024 > /dev/null
+#ExecStart=alsa_in -d hw:Loopback,1,0 -c 2 -r 44100 -p 512 > /dev/null
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+

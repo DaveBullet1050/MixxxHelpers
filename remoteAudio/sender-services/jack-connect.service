@@ -1,0 +1,14 @@
+[Unit]
+Description=Patch alsa-in to zita-j2n
+Requires=zita-j2n.service
+After=zita-j2n.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/sh -c 'until /usr/bin/jack_lsp | grep -q "^alsa_in:capture_1"; do sleep 1; done'
+ExecStart=/usr/bin/jack_connect alsa_in:capture_1 zita-j2n:in_1
+ExecStart=/usr/bin/jack_connect alsa_in:capture_2 zita-j2n:in_2
+
+[Install]
+WantedBy=multi-user.target

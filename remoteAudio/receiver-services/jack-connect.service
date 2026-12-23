@@ -1,0 +1,15 @@
+[Unit]
+Description=Patch Zita-n2j to CamillaDSP
+Requires=camilladsp.service
+After=camilladsp.service
+
+[Service]
+Type=oneshot
+#Environment="JACK_PROMISCUOUS_SERVER=audio"
+RemainAfterExit=yes
+ExecStartPre=/bin/sh -c 'until /usr/bin/jack_lsp | grep -q "^cpal_client_in:in_0"; do sleep 1; done'
+ExecStart=/usr/bin/jack_connect zita-n2j:out_1 cpal_client_in:in_0
+ExecStart=/usr/bin/jack_connect zita-n2j:out_2 cpal_client_in:in_1
+
+[Install]
+WantedBy=multi-user.target

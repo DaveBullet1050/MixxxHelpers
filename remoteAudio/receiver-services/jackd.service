@@ -1,0 +1,15 @@
+[Unit]
+Description=JACK Audio Server
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+ExecStart=/usr/bin/jackd -R -d dummy -r 44100 -p 128
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

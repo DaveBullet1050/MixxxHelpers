@@ -1,0 +1,15 @@
+[Unit]
+Description=Zita-njbridge Network Receiver
+Requires=alsa-in.service
+After=alsa-in.service
+
+[Service]
+Type=simple
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+ExecStart=/usr/bin/zita-j2n --chan 2 192.168.2.2 6000
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
