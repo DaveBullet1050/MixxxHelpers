@@ -1,0 +1,44 @@
+devices:
+  samplerate: 44100
+  chunksize: 1024
+  target_level: 2048
+  enable_rate_adjust: true
+  adjust_period: 3
+  queuelimit: 4
+
+  capture:
+    type: Jack
+    channels: 2
+    device: "default"
+
+  playback:
+    type: Alsa
+    channels: 2
+    # The device must be the full card/dev as reported by aplay -L. If we use "hw:vc4hdmi,0,0", that is a direct  
+    # hardware interface which only support FORMAT: IEC958_SUBFRAME_LE as reported by 
+    # aplay -D hw:vc4hdmi,0,0 --dump-hw-params /dev/zero
+    # Running: aplay -D hw:vc4hdmi,0,0 --dump-hw-params /dev/zero should show compatible formats etc...
+    device: "hdmi:CARD=vc4hdmi,DEV=0"
+    format: S16_LE
+
+pipeline:
+  - type: Mixer
+    name: stereo_passthrough
+
+mixers:
+  stereo_passthrough:
+    channels:
+      in: 2
+      out: 2
+    mapping:
+      - dest: 0
+        sources:
+          - channel: 0
+            gain: 0
+            inverted: false
+      - dest: 1
+        sources:
+          - channel: 1
+            gain: 0
+            inverted: false
+

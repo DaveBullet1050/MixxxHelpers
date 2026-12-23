@@ -142,7 +142,7 @@ Restart mpd if a service, eg:
 `systemctl restart mpd`  
 
 5. Setup services, copy down services under [sender-services](./sender-services) to `/etc/systemd/system` and enable as follows:
-`systemctl enable --now jackd, alsa-in zita-j2n jack-connect`  
+`systemctl enable --now jackd alsa-in zita-j2n jack-connect`  
 
 ## Receiver audio setup
 1. Install these packages (assuming Archlinux):  
@@ -167,10 +167,10 @@ pcm.!default {
 }
 ```  
 
-3. I use CamillaDSP as it keeps the HDMI port (which feeds my Suptronics 7.1 HAT DAC) active and there's no device warm up, meaning no missed beginnings of tracks when playback starts.  You can use the sample CamillaDSP.yaml here for passthrough of 2 channel stereo from Jack (capture) to the playback device of your choice.  Replace the device in the playback section (use `aplay -l` to find the available devices).  
+3. I use CamillaDSP as it keeps the HDMI port (which feeds my Suptronics 7.1 HAT DAC) active and there's no device warm up, meaning no missed beginnings of tracks when playback starts.  You can use [the sample CamillaDSP.yaml here](./2ch_from_jack.yaml) for passthrough of 2 channel stereo from Jack (capture) to the playback device of your choice.  Replace the device in the playback section (use `aplay -l` to find the available devices).  
 
 5. Setup services, copy down services under [receiver-services](./receiver-services)  to `/etc/systemd/system` and enable as follows:
-`systemctl enable --now jackd, camilladsp, zita-n2j jack-connect`  
+`systemctl enable --now jackd camilladsp, zita-n2j jack-connect`  
 
 # Testing
 You should be able to use Mixxx on the sender (select ALSA, set to 44,100Hz sample rate and choose ALSA default device).  
