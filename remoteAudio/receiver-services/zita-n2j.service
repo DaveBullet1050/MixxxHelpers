@@ -1,5 +1,5 @@
 [Unit]
-Description=JACK Audio Server
+Description=Zita audio receiver for Jack
 Requires=jackd.service
 After=jackd.service
 
