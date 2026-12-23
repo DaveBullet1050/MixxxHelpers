@@ -120,6 +120,7 @@ pcm.!default {
     type plug
     slave.pcm "loopback_dmix"
 }
+```  
 
 4. If your sender also has MPD, add this audio_output section to your `/etc/mpd.conf`:  
 ```
@@ -140,7 +141,7 @@ audio_output {
 Restart mpd if a service, eg:  
 `systemctl restart mpd`  
 
-5. Setup services, copy down services under X to `/etc/systemd/system` and enable as follows:
+5. Setup services, copy down services under [sender-services](./sender-services) to `/etc/systemd/system` and enable as follows:
 `systemctl enable --now jackd, alsa-in zita-j2n jack-connect`  
 
 ## Receiver audio setup
@@ -168,7 +169,7 @@ pcm.!default {
 
 3. I use CamillaDSP as it keeps the HDMI port (which feeds my Suptronics 7.1 HAT DAC) active and there's no device warm up, meaning no missed beginnings of tracks when playback starts.  You can use the sample CamillaDSP.yaml here for passthrough of 2 channel stereo from Jack (capture) to the playback device of your choice.  Replace the device in the playback section (use `aplay -l` to find the available devices).  
 
-5. Setup services, copy down services under X to `/etc/systemd/system` and enable as follows:
+5. Setup services, copy down services under [receiver-services](./receiver-services)  to `/etc/systemd/system` and enable as follows:
 `systemctl enable --now jackd, camilladsp, zita-n2j jack-connect`  
 
 # Testing
