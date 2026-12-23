@@ -1,5 +1,5 @@
 [Unit]
-Description=Zita-njbridge Network Receiver
+Description=Zita audio sender over network from jack
 Requires=alsa-in.service
 After=alsa-in.service
 
