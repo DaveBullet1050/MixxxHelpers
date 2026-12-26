@@ -90,9 +90,9 @@ pcm.loopback_dmix {
     ipc_perm 0666 # Allow all users who try to open and share the mixer permission
     slave {
         pcm "hw:Loopback,0,0"  # adding the subchannel is a must, otherwise a direct aplay will block mpc and vice versa (no errors on the 2nd one that plays, but it just goes into nothing)
-        periods 4
+        periods 4   # Either omit or ensure = buffer_size / period_size
         period_size 1024
-        buffer_size 16384
+        buffer_size 4096
         rate 44100 # Adjust to your card's native rate
         format S16_LE # This matches alsa-in
     }
@@ -178,6 +178,8 @@ You should be able to use Mixxx on the sender (select ALSA, set to 44,100Hz samp
 Also playing via mpg123, flac client or mpd should all play concurrently to the receiver.
 
 # Troubleshooting
-If you get audio pops/crackles, it's due to mismatches between jack period/frame sizes and alsa / client app period_size or period time.  Always ensure your alsa/client sizes are matched (in the example above, mpd is matched to alsa's 1024 period_size) and the jack parameter (-p) is an even smaller fraction of the alsa setting.  i.e. if you have a 1024 alsa size, set jack apps to -p 128 (as this evenly divides).  Either increase alsa/client, or reduce jack so that jack feeds frames more frequently.  
+If you get audio pops/crackles, it's due to mismatches between jack period/frame sizes and alsa / client app period_size or period time.  Always ensure your alsa/client sizes are matched (in the example above, mpd is matched to alsa's 1024 period_size) and the jack parameter (-p) is an even smaller fraction of the alsa setting.  i.e. if you have a 1024 alsa size, set jack apps to -p 128 (as this evenly divides).  Either increase alsa/client, or reduce jack so that jack feeds frames more frequently.  If playing Mixxx - increase the Audio Buffer (Preferences -> Sound Hardware). I find >= 46.4msec works well.
 
-In my case, I use 44100 all the way through to avoid resampling my source tracks, but change to 48000 if you prefer (all the way through).  
+In my case, I use 44100 all the way through to avoid resampling my source tracks, but change to 48000 if you prefer (don't forget to update services for jackd and alsa-in to match).  
+
+If you still experience crackles every ~5 mins of play or so (that then fix themselves), there may still be drift between alsa and jack.  Some tuning of asound.conf parameters may be needed.
