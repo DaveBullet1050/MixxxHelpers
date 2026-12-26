@@ -38,6 +38,7 @@ function beatItAutoDJ() {}
 						  - Fettled with the initial rate setting and rate tracking between tracks
 						  - Removed unused globals
 						  - Split mid frequency and high frequency levels into separate settings
+		v0.8 - 2026-12-26 - Changed bpmLeadTime to allow negative values so light can trail the beat, if the audio is playing over the network / remotely
 
 		Tested with Mixxx version: v.2.5.6 and QLC+ 5.2.2
 
@@ -138,7 +139,8 @@ beatItAutoDJ.init = function() {
     channel1TrackLoaded = engine.makeConnection("[Channel1]", "track_loaded", beatItAutoDJ.onTrackLoaded);
     channel2TrackLoaded = engine.makeConnection("[Channel2]", "track_loaded", beatItAutoDJ.onTrackLoaded);
 
-	if (bpmLeadTime > 0) {
+	// non-zero activates the MIDI beat
+	if (bpmLeadTime != 0) {
     	channel1BeatDistance = engine.makeConnection("[Channel1]", "beat_distance", beatItAutoDJ.onBeatDistance);
     	channel2BeatDistance = engine.makeConnection("[Channel2]", "beat_distance", beatItAutoDJ.onBeatDistance);
 		// For handling notes
@@ -503,13 +505,14 @@ beatItAutoDJ.onBeatDistance = function (value, group, control) {
 
 	var msecsPerBeat = (60 / currBPM * 1000);
 	var msecsToNextBeat = msecsPerBeat * (1.0 - value);
+	// if bpmLeadTime is a positive value = the light will lead the beat.  Negative = light lags the beat
 	var sleepToBeat = msecsToNextBeat - bpmLeadTime;
 /*	beatItAutoDJ.debug("beat_distance :" + value + " bpm: " + currBPM + " bpmLeadTime: " + bpmLeadTime + " msecsPerBeat: " +
 					msecsPerBeat + " msecsToNextBeat: " + msecsToNextBeat + " sleepToBeat: " + sleepToBeat +
 					" halfBeat: " + halfBeat + " skippingBeat: " + skippingBeat);
 */
 
-	// If the lead time is minimal, play immediately, otherwise sleep!  Either way, we'll send a beat signal, more or less at beat_distance = 1.0
+	// If the lead time is minimal (either side of the next beat), play immediately, otherwise sleep!  Either way, we'll send a beat signal, more or less at beat_distance = 1.0
 	if (sleepToBeat < 5) {
 		var flashDuration = (skippingBeat) ? msecsPerBeat : (msecsPerBeat / 2);
 		midi.sendShortMsg(0x8F + midiChannel, 0x32, 0x64); // note D (50) on with value 64

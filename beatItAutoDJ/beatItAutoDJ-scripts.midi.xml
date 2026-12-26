@@ -111,13 +111,13 @@
                 <option
                     variable="bpmLeadTime"
                     type="integer"
-                    min="0"
+                    min="-500"
                     max="500"
                     step="5"
-                    default="100"
-                    label="Beat signal activation and lead time">
+                    default="1"
+                    label="Beat signal activation and lead (or trail) time">
                     <description>
-                       Activate sending MIDI beat signals.  Time (in milliseconds) to send a MIDI beat signal (e.g. to lighting software) "ahead" of the beat. If = 0 - no signal is sent. If between 0 and 5, send a beat signal over the MIDI channel with no latency. If &gt; 5, lead the beat signal by the number of milliseconds
+                       Activate sending MIDI beat signals.  Time (in milliseconds) to send a MIDI beat signal (e.g. to lighting software) "ahead or behind"  the beat. If = 0 - no signal is sent. If &gt; 0, send a beat signal over the MIDI channel ahead of the beat. If &lt; 0, send a beat signal over the MIDI channel behind the beat
                     </description>
                 </option>
                 <option
