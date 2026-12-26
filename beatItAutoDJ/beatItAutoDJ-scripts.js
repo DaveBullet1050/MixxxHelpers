@@ -38,9 +38,10 @@ function beatItAutoDJ() {}
 						  - Fettled with the initial rate setting and rate tracking between tracks
 						  - Removed unused globals
 						  - Split mid frequency and high frequency levels into separate settings
-		v0.8 - 2026-12-26 - Changed bpmLeadTime to allow negative values so light can trail the beat, if the audio is playing over the network / remotely
+		v0.8 - 2026-12-26 - Changed bpmLeadTime use to  allow negative values so light can trail the beat, if the audio is playing over the network / remotely and there is delay in audio
+		                  - Tested with QLC+ 5.3.1
 
-		Tested with Mixxx version: v.2.5.6 and QLC+ 5.2.2
+		Tested with Mixxx version: v.2.5.6 and QLC+ 5.3.1
 
 	Overview:
 	---------
