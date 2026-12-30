@@ -18,9 +18,21 @@ I have 2 Fuzzix PLF20 LED PAR lights.  These are multi-coloured 4 way LEDs that 
 I also have a beamZ Magic 1 Derby light.  This is on channel 21 and is a 6 channel fixture.
 
 ## Controller and playlist
-The main `dmx-controller.py` script launches 2 `dmx-playlist` scripts.  One dmx-playlist instances controls both PLF20 PARs and the other the Magic1 derby.  Each dmx-playlist sources 
+The main [dmx-controller.py](./dmx-controller.py) script launches 2 [dmx-playlist](./dmx-playlist) scripts.  One dmx-playlist instances controls both PLF20 PARs and the other the Magic1 derby.  Each dmx-playlist sources a ".playlist" which contains the python script to run, arguments, duration (in seconds) and optionally whether exclusive (X) mode is required in a CSV format, eg:  
+`<python script.py>,<arguments>,<duration>,[X}`  
 
-## OLAD Installation
+Also available is a "null" option, to stop the fixture(s) playing for a period of time (e.g. play nothing for 30 seconds):  
+`null,,30`  
+
+My examples are [plf20.playlist](./plf20.playlist) and [magic1.playlist](./magic1.playlist)  
+
+The scripts plf*.py and magic1*.py run under the playlists are specific to my fixture models, channels and features.  You could adapt them if you wanted, replacing appropriate methods with the channels to be altered. I thought about making these generic, but since every fixture model is unique, and may or may not support some features, it makes a generic set of parameters and mappings more difficult.  In anycase the dmx-controller and dmx-playlist are probably the most reusable and agnostic to the underlying fixtures, playing scripts and parameters.  
+
+The exclusive mode one dmx-playlist to suspend another, via a UDP packet sent to the controller.  When the exclusive script has completed, the dmx-playlist tells the controller to resume the other playlist.  Likewise, when a playlist goes to sleep (by playing a "null" script for a period), it tells the controller, who will allow or disallow suspension, since the controller ensures at least one playlist is active, playing a script (so you always get some light!).  
+
+Currently, dmx-controller.py is hard coded to run a "plf20.playlist" and "magic1.playlist".  Update the code if you want different playlist files.  There also isn't a systemd service, but one would be easy to create (model off [olad.service](./olad.service) as an example).  To launch, simply run `python dmx-controller.py`.  There is only one optional parameter `--randomize` which will randomise the contents of the playlists (without, the playlist plays in order).      
+
+## Installation
 
 ### FTDI Dongle setup
 The FTDI controller I am using (above) needed no additional drivers. It was auto-detected when plugging in.  Check via `lsusb`:   
