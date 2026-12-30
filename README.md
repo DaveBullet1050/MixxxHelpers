@@ -7,4 +7,4 @@ Add on controllers or tips for running [Mixxx](https://mixxx.org/) - a virtual D
 [DMX lighting using Open Lighting Architecture](./dmxLighting/README.md) - How to install OLA Daemon, connect to Mixxx via MIDI signals and send commands to your lighting fixtures via Python and playlists.  
 
 ## Minimum hardware
-I use an Intel i7-6700T with 16Gb RAM and Sata SSD. I've had no issues playing Mixxx with this including QLC+ for lighting control on the same machine (Arch Linux 7.0 without realtime priority enabled).  The CPU is more important here than RAM (e.g. RAM consumed on the Mixxx PC is about 1.8Gb)
+I use an Intel i7-6700T with 16Gb RAM and Sata SSD. I've had no issues playing Mixxx with this including OLAD and Python scripting (for lighting control) on the same machine. I'm running Arch Linux 7.0 without realtime priority enabled.  The CPU is more important here than RAM (e.g. RAM consumed on the Mixxx PC is only about 1.8Gb)
