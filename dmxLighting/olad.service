@@ -1,0 +1,14 @@
+[Unit]
+Description=Open Lighting Architecture Daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/olad
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=50
+Nice=-15
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
