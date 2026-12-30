@@ -9,11 +9,18 @@ I tried QLC+ but had the following problems:
 - It's buggy.  Maybe the latest v.5.3.1 is better, but it was constantly crashing  
 - Very hard to control remotely. I had thought about using QLC+ as a bridge between Mixxx and the fixtures, but sending MIDI commands, to try and turn on / off linked controls in the virtual console was really convoluted  
 
-Instead, I installed I looked at [Open Lighting Architecture](https://www.openlighting.org/ola) and associated [OLA Daemon](https://github.com/OpenLightingProject/ola) which allows you to script (e.g. [Python](https://www.openlighting.org/ola/developer-documentation/python-api/)) sending DMX "frames" which comprise the 512 channels of signals.  
+Instead, I looked at [Open Lighting Architecture](https://www.openlighting.org/ola) and associated [OLA Daemon](https://github.com/OpenLightingProject/ola) which allows you to script (e.g. [Python](https://www.openlighting.org/ola/developer-documentation/python-api/)) sending DMX "frames" which comprise the 512 channels of signals.  
 
-I am using one of these [FTDI FT232RL USB TO DMX512 DMX 512 Controller](https://www.aliexpress.com/item/1005003738423230.html?spm=a2g0o.order_list.order_list_main.41.3aa81802In5nn9) from AliExpress.  It's a USB dongle that terminates into a female XLR connector that goes into the first of your lighting fixtures (from which you daisy chain to the rest).  I went with the 5.0m cable length to give me maximum flexibility and it has been rock solid with signaling (no drops etc...)  
+I am using one of these [FTDI FT232RL USB TO DMX512 DMX 512 Controller](https://www.aliexpress.com/item/1005003738423230.html?spm=a2g0o.order_list.order_list_main.41.3aa81802In5nn9) from AliExpress.  It's a USB dongle that terminates into a female XLR connector that goes into the first of your lighting fixtures (from which you daisy chain to the rest).  I went with the 5.0m cable length to give me maximum flexibility and it has been rock solid with signaling (no drops etc...).
 
-## Installation
+## Lighting setup
+I have 2 Fuzzix PLF20 LED PAR lights.  These are multi-coloured 4 way LEDs that include dedicated amber, white and also UV modes.  They are configured for 10 channel operation on DMX channels 1 and 11 (so I can send independent slider values for different effects)
+I also have a beamZ Magic 1 Derby light.  This is on channel 21 and is a 6 channel fixture.
+
+## Controller and playlist
+The main `dmx-controller.py` script launches 2 `dmx-playlist` scripts.  One dmx-playlist instances controls both PLF20 PARs and the other the Magic1 derby.  Each dmx-playlist sources 
+
+## OLAD Installation
 
 ### FTDI Dongle setup
 The FTDI controller I am using (above) needed no additional drivers. It was auto-detected when plugging in.  Check via `lsusb`:   
