@@ -18,7 +18,7 @@ I have 2 Fuzzix PLF20 LED PAR lights.  These are multi-coloured 4 way LEDs that 
 I also have a beamZ Magic 1 Derby light.  This is on channel 21 and is a 6 channel fixture.
 
 ## Controller and playlist
-The main [dmx-controller.py](./dmx-controller.py) script launches 2 [dmx-playlist](./dmx-playlist) scripts.  One dmx-playlist instances controls both PLF20 PARs and the other the Magic1 derby.  Each dmx-playlist sources a ".playlist" which contains the python script to run, arguments, duration (in seconds) and optionally whether exclusive (X) mode is required in a CSV format, eg:  
+The main [dmx-controller.py](./dmx-controller.py) script launches 2 [dmx-playlist.py](./dmx-playlist.py) scripts.  One dmx-playlist instances controls both PLF20 PARs and the other the Magic1 derby.  Each dmx-playlist sources a ".playlist" which contains the python script to run, arguments, duration (in seconds) and optionally whether exclusive (X) mode is required in a CSV format, eg:  
 `<python script.py>,<arguments>,<duration>,[X}`  
 
 Also available is a "null" option, to stop the fixture(s) playing for a period of time (e.g. play nothing for 30 seconds):  
