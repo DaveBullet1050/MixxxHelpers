@@ -1,0 +1,11 @@
+magic1.py,--uv --speed medium,90
+magic1.py,--uv --speed fast --beatmove,120
+null,,30
+magic1.py,--speed slow --beatflash --colour 2,60
+magic1.py,--colour 3 --beatmove,90
+magic1.py,--uv --beatflash,60
+magic1.py,--uv --speed slow --beatflash --beatmove,60
+null,,30
+magic1.py,--uv --speed slow,60
+magic1.py,--colour 3 --beatflash,90
+magic1-strobe.py,--colours,10,X

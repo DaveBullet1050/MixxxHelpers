@@ -1,0 +1,15 @@
+plf20-rainbow.py,,60
+plf20-rainbow.py,--flash --snappy --alternate,60
+plf20-rainbow.py,--speed 0.03,30
+null,,30
+plf20-rainbow.py,--offset 0.5,60
+plf20-strobe.py,,10,X
+plf20-rainbow.py,--flash --alternate --offset 0.5 --speed 0.03,90
+plf20-rainbow.py,--speed 0.06 --offset 0.5,60
+plf20-rainbow.py,--alternate,90
+plf20-rainbow.py,--speed 0.03,30
+plf20-rainbow.py,--uv --flash,30,X
+plf20-rainbow.py,--flash,60
+plf20-rainbow.py,--flash --snappy,60
+null,,30
+plf20-rainbow.py,--uv,30
