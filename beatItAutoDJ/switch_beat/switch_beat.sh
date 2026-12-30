@@ -17,7 +17,7 @@ while true; do
         # Lookup track in "database" to see if full or half beat
         PREF_BEAT=$(grep -h "^${TRACK}" $DB | cut -f2)
 
-        #echo "$TRACK" "$PREF_BEAT"
+        echo "$TRACK" "$PREF_BEAT"
 
         if [ -z "$PREF_BEAT" ]; then
             # If none chosen, we'll allow the Mixxx to use the default
