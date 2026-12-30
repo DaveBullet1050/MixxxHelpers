@@ -42,4 +42,19 @@ Install the Open Lighting Architecture (ola) package for dmx communication to th
 If the above fails to build and install, cd into `/home/<user>/.cache/yay/ola` and run:  
 `makepkg -si --nocheck`  
 
+OLAD comes shipped with config files for various controllers.  Disable the ones that conflict with FTDI and enable the FTDI one.  
+Edit `~/.ola/ola-ftdidmx.conf` and set "enabled = true"  
+Edit both `~/.ola/ola-usbserial.conf` and `~/.ola/ola-opendmx.conf` and set their "enabled = false"   
 
+Setup a user service, so the daemon automatically starts when you login.  Copy down [olad.service](./olad.service) to your user's `~/.config/systemd/user/olad.service` directory.  
+
+Enable and start the daemon via:  
+```
+systemctl --user daemon-reload
+systemctl --user enable --now olad
+```
+After the daemon starts, you can browse to the configuration page via `http://localhost:9090`.  
+
+After launching, go to "home" and add universe 1, giving it a name and checking the "FT232R USB..." output port device.  
+
+To test your attached fixtures, you should now be able to select the new universe in the left hand navigator, go to "DMX Console" and use the sliders to enable the lights.  
