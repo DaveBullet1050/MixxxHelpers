@@ -62,7 +62,7 @@ def handle_exit_signal(signum, frame):
     stop_event.set()
 
 def shutdown(sig=None, frame=None):
-    debug(f"Stopping.... resetting magic1 fixture...")
+    debug(f"Stopping threads and resetting magic1 fixture...")
     clear_magic1()
     time.sleep(0.05)
     os._exit(0)
@@ -75,7 +75,7 @@ port_name = next(p for p in mido.get_input_names() if "Midi Through" in p)
 
 match args.speed:
     case "fast":
-        speed = 20
+        speed = 10
     case "medium":
         speed = 115
     case "slow":

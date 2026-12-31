@@ -12,7 +12,7 @@ from debug import debug
 from ola.ClientWrapper import ClientWrapper
 
 parser = argparse.ArgumentParser(description="Fuzzix PLF20 Smooth RGB Rainbow + Mixxx Beat Pulse (30 FPS)")
-parser.add_argument("--speed", type=float, default=0.015, help="Rainbow cycle speed per frame (default: 0.015 = ~ 20 seconds per cycle)")
+parser.add_argument("--speed", type=float, default=1.5, help="Rainbow cycle speed per frame (default: 1.5 = ~20 seconds per cycle), scales linearly")
 parser.add_argument("--flash", action="store_true", default=False, help="Flash on beat")
 parser.add_argument("--idle", type=float, default=0.0, help="Idle dimmer level between beats 0.0-1.0 (default: 0.0)")
 parser.add_argument("--offset", type=float, default=0.0, help="Hue offset for 2nd fixture 0.0-1.0 (default: 0.0)")
@@ -31,7 +31,7 @@ wrapper = ClientWrapper()
 client = wrapper.Client()
 dmx_frame = array.array('B', [0] * 512)
 lock = threading.Lock()
-args.speed /= 10
+args.speed /= 1000
 
 # Shared stop signal for both threads
 stop_event = threading.Event()
@@ -160,9 +160,12 @@ for t in threads:
 port_name = next(p for p in mido.get_input_names() if "Midi Through" in p)
 
 with mido.open_input(port_name) as inport:
+    # Keep polling for midi signals until we're told to shutdown
     while not stop_event.is_set():
         for msg in inport.iter_pending():
+            # Beat note played
             if hasattr(msg, "note") and msg.note == 50:
+                # Beat on
                 if msg.type == 'note_on' and msg.velocity > 0:
                     beat_off = args.snappy == True
                     dimmer = args.dimmer
