@@ -5,6 +5,8 @@ import sqlite3
 import sys
 import glob
 import subprocess
+import random
+import math
 from datetime import datetime, timezone
 
 SORT_COLUMNS = {
@@ -124,6 +126,8 @@ def generate_triangle_wave(
     sort_by: str,
     exclude_zero: bool,
     dry_run: bool,
+    randomize: bool,
+    jitter_pct: float,
 ) -> None:
     db_path = os.path.expanduser(db_path)
 
@@ -163,7 +167,6 @@ def generate_triangle_wave(
             FROM crate_tracks ct
             JOIN library l ON ct.track_id = l.id
             WHERE ct.crate_id = ?
-            ORDER BY ({sort_expr} IS NULL) DESC, sort_val ASC, l.id ASC
             """,
             (crate_row[0],),
         )
@@ -187,8 +190,35 @@ def generate_triangle_wave(
         else:
             tracks = all_tracks
 
+        # 4. Sort tracks (with optional OS-entropy jitter so nearby tracks swap cleanly across runs)
+        rng = random.SystemRandom()
+        if randomize:
+            rng.shuffle(tracks)
+            valid_vals = [float(t[3]) for t in tracks if t[3] is not None]
+            val_span = (max(valid_vals) - min(valid_vals)) if len(valid_vals) > 1 else 0.0
+            jitter_radius = val_span * (jitter_pct / 100.0)
+
+            tracks.sort(
+                key=lambda t: (
+                    t[3] is not None,
+                    (float(t[3]) + rng.uniform(-jitter_radius, jitter_radius))
+                    if t[3] is not None
+                    else 0.0,
+                )
+            )
+        else:
+            tracks.sort(
+                key=lambda t: (
+                    t[3] is not None,
+                    float(t[3]) if t[3] is not None else 0.0,
+                    t[0],
+                )
+            )
+
         # 4. Calculate mid-cycle phase offset
         n = len(tracks)
+
+
         half = cycle_length // 2
         offset = (cycle_length // 4) if direction == "up" else (3 * (cycle_length // 4))
 
@@ -196,8 +226,36 @@ def generate_triangle_wave(
         order = sorted(range(n), key=lambda i: wave_heights[i])
 
         ordered_tracks = [None] * n
-        for rank, pos in enumerate(order):
-            ordered_tracks[pos] = tracks[rank]
+        for rank, slot_idx in enumerate(order):
+            ordered_tracks[slot_idx] = tracks[rank]
+
+        # Determine each slot's slope direction from the curve derivative:
+        # Within each slope, the tracks are not ordered
+        # For a mid-cycle wave starting at sin(0) = 0, cos(2*pi*pos) > 0 is rising, < 0 is falling
+        sign = 1.0 if direction == "up" else -1.0
+        slot_slopes = []
+        for i in range(n):
+            pos = (i + 0.5) / cycle_length
+            phase = (pos + 0.25) % 1.0
+            deriv = sign * (1.0 if phase < 0.5 else -1.0)
+            slot_slopes.append("up" if deriv >= 0 else "down")
+
+        # Group contiguous slots with the same slope direction and sort their assigned tracks
+        seg_start = 0
+        while seg_start < n:
+            seg_dir = slot_slopes[seg_start]
+            seg_end = seg_start + 1
+            while seg_end < n and slot_slopes[seg_end] == seg_dir:
+                seg_end += 1
+
+            segment = ordered_tracks[seg_start:seg_end]
+            segment.sort(
+                key=lambda t: (t[3] is not None, float(t[3]) if t[3] is not None else 0.0),
+                reverse=(seg_dir == "down"),
+            )
+            ordered_tracks[seg_start:seg_end] = segment
+            seg_start = seg_end
+
         skipped_note = f" (skipped {skipped_count} unanalyzed/zero tracks)" if skipped_count else ""
 
         # 5. Dry-run output with visual wave bar
@@ -205,6 +263,7 @@ def generate_triangle_wave(
             valid_vals = [float(t[3]) for t in ordered_tracks if t[3] is not None]
             min_v = min(valid_vals) if valid_vals else 0.0
             max_v = max(valid_vals) if valid_vals else 1.0
+            rand_note = f"jitter: ±{jitter_pct}%" if randomize else "deterministic"
 
             print(
                 f"\n[DRY RUN] Preview for crate '{source_crate}' -> playlist '{target_playlist}' "
@@ -300,6 +359,17 @@ def main():
         action="store_true",
         help="Preview the wave order in the terminal without backing up or modifying the database",
     )
+    parser.add_argument(
+        "--no-random",
+        action="store_true",
+        help="Disable randomization and sort strictly by exact metric value",
+    )
+    parser.add_argument(
+        "--jitter",
+        type=float,
+        default=6.0,
+        help="Random variation percentage of crate range used to mix up similar tracks (default: 6.0)",
+    )
 
     args = parser.parse_args()
     generate_triangle_wave(
@@ -311,6 +381,8 @@ def main():
         args.sort_by,
         args.exclude_zero,
         args.dry_run,
+        not args.no_random,
+        args.jitter,
     )
 
 
