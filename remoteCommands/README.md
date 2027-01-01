@@ -13,13 +13,13 @@ How to use it:
 1. In Mixxx, define a crate with all the tracks to be included in your new Playlist  
 2. Close Mixxx  
 3. Run the .py script as follows (assuming you've done a `chmod +x` after downloading to make it executable):  
-`sort-crate-to-playlist-v3.py --crate "Reset beat" --playlist "Cycle 32B" --cycle-length 64`
+`sort-crate-to-playlist-v3.py --crate "Reset beat" --playlist "Cycle 64" --cycle-length 64`
 
 The above takes a crate called "Reset beat" and creates a playlist called "Cycle 64" with all the tracks from the crate.  Key parameters to use:  
 `--crate` the name of the source crate to get tracks from, as displayed in Mixxx under "Crates"  
 `--playlist` the name of the playlist to create (or append) the sorted tracks to  
-`--cycle-length` this is the number of songs to pack into each triangle wavelength.  You can make this smaller or larger, depending on how much variation you want between tracks.  The smaller the cycle-length, the bigger the BPM jumps between tracks.  It depends how many "high points" you want in your setlist  
-`--dry-run` this won't make any changes, but simply display in standard out the sequence that would be saved, along with a "graph" showing you the BPM  
+`--cycle-length` this is the number of songs to pack into each triangle wavelength.  You can make this smaller or larger, depending on how much variation you want between tracks.  The smaller the cycle-length, the more peaks and troughs in your playlist therefore the bigger the BPM jumps between tracks.  It depends how many "high points" you want in your setlist and how much variety you want.  
+`--dry-run` this won't make any changes, but simply display in standard out the sequence that would be saved, along with a "graph" showing you the BPM.  You can use this to sample before you commit.   
 `--no-random` if you don't want random generation each time  
 
 ## Sending a command to Mixxx
