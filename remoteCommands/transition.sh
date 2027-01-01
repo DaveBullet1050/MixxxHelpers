@@ -1,3 +1,6 @@
 #!/bin/sh
-#DISPLAY=:1 xdotool search --class "mixxx" key shift+F11
-DISPLAY=:1 xdotool search --name "Mixxx" | tail -1 | xargs -I {} sh -c 'DISPLAY=:1 xdotool key --window {} "shift+F11"'
+
+ACTIVE_TTY=$(cat /sys/class/tty/tty0/active)
+export DISPLAY=$(ps -eo tty,args | grep -E "^${ACTIVE_TTY}\b.*(Xorg|Xwayland)" | grep -oE ":[0-9]+")
+
+xdotool search --name "Mixxx" | tail -1 | xargs -I {} sh -c 'xdotool key --window {} "shift+F11"'
